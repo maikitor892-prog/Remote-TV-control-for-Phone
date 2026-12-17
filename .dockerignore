@@ -1,0 +1,15 @@
+**
+!requirements.txt
+!backend/
+!discovery/
+!adapters/
+!automation/
+!ai/
+!security/
+!frontend/
+**/__pycache__
+**/*.pem
+**/.env*
+frontend/node_modules
+frontend/test-results
+frontend/dist

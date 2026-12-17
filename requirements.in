@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+websockets>=15
+httpx
+defusedxml
+cryptography
+qrcode
+python-dotenv
+zeroconf
+ifaddr
+androidtvremote2==0.3.3
+aiowebostv==2.0.3
