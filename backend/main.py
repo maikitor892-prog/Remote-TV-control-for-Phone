@@ -1,4 +1,4 @@
-import asyncio,time,hmac,logging
+import os,asyncio,time,hmac,logging
 from contextlib import asynccontextmanager
 from pathlib import Path
 from fastapi import FastAPI,Request,Response,HTTPException,WebSocket,WebSocketDisconnect
@@ -9,6 +9,9 @@ from security.local import Access,digest
 from discovery.scan import discover
 from .models import Login,Action,Pair,Details,Profile,Id
 from .hub import Hub,public
+from .models import Routine,Intent
+from automation.scheduler import Scheduler
+from ai.local import interpret,translate,Speech
 
 def create(store,network):
     listeners=set()
@@ -17,13 +20,16 @@ def create(store,network):
     access=Access(network)
     hub=Hub(store,network,changed)
 
+    scheduler=Scheduler(hub)
+    speech=Speech()
     @asynccontextmanager
     async def lifespan(app):
-        tasks=[asyncio.create_task(hub.poll())]
+        tasks=[asyncio.create_task(hub.poll()),asyncio.create_task(scheduler.loop())]
         try:yield
         finally:
             for task in tasks:task.cancel()
             await asyncio.gather(*tasks,return_exceptions=True)
+            await scheduler.close()
             await hub.close()
 
     app=FastAPI(title="Universal Smart Remote",version="1.0",lifespan=lifespan,docs_url=None,redoc_url=None)
@@ -54,7 +60,7 @@ def create(store,network):
     @app.get("/api/state")
     async def state(request:Request):
         user=access.user(request)
-        return dict(user=user,network=str(network.net),devices=[public(d) for d in hub.tvs.values()],profile=store.get("profiles",user) or Profile().model_dump(),routines=store.all("rules"),clock=time.strftime("%H:%M"))
+        return dict(voice=bool(speech.path),ollama=bool(os.getenv("OLLAMA_MODEL")),user=user,network=str(network.net),devices=[public(d) for d in hub.tvs.values()],profile=store.get("profiles",user) or Profile().model_dump(),routines=store.all("rules"),clock=time.strftime("%H:%M"))
 
     @app.put("/api/profile")
     async def profile(request:Request,p:Profile):
@@ -94,6 +100,33 @@ def create(store,network):
     @app.post("/api/devices/{uid}/command")
     async def command(uid:str,a:Action):
         return await hub.operation(uid,a)
+
+    @app.post("/api/routines")
+    async def add(r:Routine):
+        return scheduler.add(r)
+
+    @app.post("/api/routines/{uid}")
+    async def start(uid:Id):
+        scheduler.start(uid)
+        return {}
+
+    @app.delete("/api/routines/{uid}")
+    async def remove(uid:Id):
+        scheduler.remove(uid)
+        return {}
+
+    @app.post("/api/interpret")
+    async def assistant(p:Intent):
+        text=await translate(p.text) if p.ollama else p.text
+        return interpret(hub,p.device,text)
+
+    @app.post("/api/voice")
+    async def voice(request:Request):
+        if not speech.path:raise HTTPException(409,"Configura Vosk.")
+        if speech.lock.locked():raise HTTPException(429,"Reconocimiento en curso.")
+        audio=await request.body()
+        if len(audio)%2:raise HTTPException(422,"Se requiere PCM 16 bits mono.")
+        async with speech.lock:return {"text":await asyncio.to_thread(speech.transcribe,audio)}
 
     @app.websocket("/events")
     async def events(ws:WebSocket):
