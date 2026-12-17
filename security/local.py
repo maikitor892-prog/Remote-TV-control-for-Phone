@@ -1,6 +1,9 @@
-import os, time, secrets, hashlib, hmac, logging
-from ipaddress import IPv4Address, IPv4Network
+import hashlib
+import logging
+import secrets
+import time
 from collections import defaultdict, deque
+from ipaddress import IPv4Address, IPv4Network
 
 import ifaddr
 from fastapi import HTTPException
@@ -81,7 +84,7 @@ class Access:
             if not login and not self.user(req):return deny(401)
             if req.method not in ("GET","HEAD"):
                 if req.headers.get("x-remote")!="1":return deny(403)
-                length=req.headers.get("content-length","")
+                length=req.headers.get("content-length","0" if req.method=="DELETE" else "")
                 limit=1000000 if req.url.path=="/api/voice" else 65536
                 if not length.isdecimal() or len(length)>8 or int(length)>limit or "transfer-encoding" in req.headers:return deny(413)
         response=await call_next(req)

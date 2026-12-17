@@ -1,6 +1,12 @@
-import json, sqlite3, secrets, re
+import json
+import re
+import secrets
+import sqlite3
+
 from cryptography.fernet import Fernet
+
 from security.local import digest
+
 
 class Store:
     def __init__(self,path):

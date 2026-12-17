@@ -1,9 +1,12 @@
-import re,uuid
+import re
+import uuid
 from urllib.parse import urlsplit
-from aiowebostv.handshake import REGISTRATION_PAYLOAD
+
 from aiowebostv import endpoints as ep
+from aiowebostv.handshake import REGISTRATION_PAYLOAD
+
+from .base import Denied, Unsupported
 from .socket import SocketAdapter
-from .base import Denied,Unsupported
 
 BUTTONS=dict(up="UP",down="DOWN",left="LEFT",right="RIGHT",ok="ENTER",home="HOME",back="BACK",mute="MUTE",settings="MENU",source="INPUT_HUB",info="INFO")
 CALLS=dict(louder=ep.VOLUME_UP,quieter=ep.VOLUME_DOWN,channelup=ep.TV_CHANNEL_UP,channeldown=ep.TV_CHANNEL_DOWN,off=ep.POWER_OFF,play=ep.MEDIA_PLAY,pause=ep.MEDIA_PAUSE,forward=ep.MEDIA_FAST_FORWARD,rewind=ep.MEDIA_REWIND,volume=ep.SET_VOLUME,text=ep.INSERT_TEXT,app=ep.LAUNCH_APP)

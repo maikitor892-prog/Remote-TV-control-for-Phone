@@ -1,17 +1,31 @@
-import os,asyncio,time,hmac,logging
+import asyncio
+import hmac
+import logging
+import os
+import time
 from contextlib import asynccontextmanager
 from pathlib import Path
-from fastapi import FastAPI,Request,Response,HTTPException,WebSocket,WebSocketDisconnect
-from fastapi.responses import JSONResponse
+
+from fastapi import (
+    FastAPI,
+    HTTPException,
+    Request,
+    Response,
+    WebSocket,
+    WebSocketDisconnect,
+)
 from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
-from security.local import Access,digest
-from discovery.scan import discover
-from .models import Login,Action,Pair,Details,Profile,Id
-from .hub import Hub,public
-from .models import Routine,Intent
+
+from ai.local import Speech, interpret, translate
 from automation.scheduler import Scheduler
-from ai.local import interpret,translate,Speech
+from discovery.scan import discover
+from security.local import Access, digest
+
+from .hub import Hub, public
+from .models import Action, Details, Id, Intent, Login, Pair, Profile, Routine
+
 
 def create(store,network):
     listeners=set()

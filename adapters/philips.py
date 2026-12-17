@@ -1,5 +1,6 @@
 import json
-from .base import HTTP,Unsupported
+
+from .base import HTTP, Unsupported
 
 KEYS=dict(up="CursorUp",down="CursorDown",left="CursorLeft",right="CursorRight",ok="Confirm",back="Back",home="Home",play="Play",pause="Pause",rewind="Rewind",forward="FastForward",louder="VolumeUp",quieter="VolumeDown",mute="Mute",channelup="ChannelStepUp",channeldown="ChannelStepDown",off="Standby")
 class Philips(HTTP):

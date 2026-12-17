@@ -1,14 +1,21 @@
-import asyncio,logging,re,socket,time,uuid
+import asyncio
+import logging
+import re
+import socket
+import time
+import uuid
 from collections import defaultdict
 from contextlib import suppress
+
 from fastapi import HTTPException
-from adapters.base import Unsupported,Denied
+
 from adapters.android import Android
+from adapters.base import Denied, Unsupported
+from adapters.philips import Philips
 from adapters.roku import Roku
-from adapters.webos import WebOS
 from adapters.samsung import Samsung
 from adapters.sony import Sony
-from adapters.philips import Philips
+from adapters.webos import WebOS
 
 ADAPTERS={"roku":Roku,"webos":WebOS,"samsung":Samsung,"sony":Sony,"philips":Philips}
 log=logging.getLogger("remote")

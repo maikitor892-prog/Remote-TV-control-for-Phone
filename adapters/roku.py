@@ -1,7 +1,9 @@
 import re
 from urllib.parse import quote
+
 from defusedxml.ElementTree import fromstring
-from .base import HTTP,Unsupported,Denied
+
+from .base import HTTP, Denied, Unsupported
 
 NAV=dict(up="Up",down="Down",left="Left",right="Right",ok="Select",back="Back",home="Home",info="Info",toggleplay="Play",rewind="Rev",forward="Fwd",erase="Backspace",replay="InstantReplay")
 TV=dict(louder="VolumeUp",quieter="VolumeDown",mute="VolumeMute",channelup="ChannelUp",channeldown="ChannelDown",on="PowerOn",off="PowerOff")

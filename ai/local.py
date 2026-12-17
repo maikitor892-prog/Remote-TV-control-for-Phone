@@ -1,9 +1,15 @@
-import os,re,json,unicodedata,asyncio
-from pathlib import Path
+import asyncio
+import json
+import os
+import re
+import unicodedata
+
 import httpx
 from fastapi import HTTPException
+
 from backend.hub import validate
 from backend.models import Step
+
 
 def norm(s):
     return " ".join("".join(c for c in unicodedata.normalize("NFD",s.lower()) if not unicodedata.combining(c)).strip(" .!?¿¡").split())
@@ -61,7 +67,7 @@ class Speech:
         self.lock=asyncio.Lock()
     def transcribe(self,data):
         try:
-            from vosk import Model,KaldiRecognizer,SetLogLevel
+            from vosk import KaldiRecognizer, Model, SetLogLevel
             SetLogLevel(-1)
             if not self.model:self.model=Model(self.path)
             recognizer=KaldiRecognizer(self.model,16000)

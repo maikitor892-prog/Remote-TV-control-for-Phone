@@ -6,7 +6,7 @@ const fav=(id:string)=>favorites.includes(tv.id+'/'+id)
 const list=Object.entries(tv.apps).sort(([a],[b])=>Number(fav(b))-Number(fav(a)))
 return <section><h2>{compact?'Acceso rápido':'Aplicaciones instaladas'}</h2>
 {!list.length&&<p>La TV no ha facilitado un catálogo. Comprueba los permisos y actualiza desde Diagnóstico.</p>}
-<div className="apps">{list.slice(0,compact?6:undefined).map(([id,name])=><div key={id} className="appRow"><button disabled={!tv.keys.includes('app')} onClick={()=>send('app',id)}><i style={{background:'hsl('+((name.charCodeAt(0)*31+name.length*13)%360)+' 45% 38%)'}}>{name.slice(0,1)}</i><span>{name}</span><ArrowUpRight size={16}/></button><button aria-label={'Favorito '+name} aria-pressed={fav(id)} onClick={()=>toggle(tv.id+'/'+id)}><Star size={17} fill={fav(id)?'currentColor':'none'}/></button></div>)}</div></section>}
+<div className="apps">{list.slice(0,compact?6:undefined).map(([id,name])=><div key={id} className="appRow"><button disabled={!tv.keys.includes('app')} onClick={()=>send('app',id)}><i aria-hidden="true" style={{background:'hsl('+((name.charCodeAt(0)*31+name.length*13)%360)+' 45% 38%)'}}>{name.slice(0,1)}</i><span>{name}</span><ArrowUpRight size={16}/></button><button aria-label={'Favorito '+name} aria-pressed={fav(id)} onClick={()=>toggle(tv.id+'/'+id)}><Star size={17} fill={fav(id)?'currentColor':'none'}/></button></div>)}</div></section>}
 export function Remote({tv,send}:{tv:TV,send:Send}){
 const [mode,setMode]=useState(0),[text,setText]=useState(''),[volume,setVolume]=useState(20)
 const start=useRef([0,0])

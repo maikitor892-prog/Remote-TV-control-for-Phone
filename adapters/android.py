@@ -1,6 +1,7 @@
 from androidtvremote2 import AndroidTVRemote
 from androidtvremote2.exceptions import InvalidAuth
-from .base import Adapter,Denied
+
+from .base import Adapter, Denied
 
 KEYS=dict(up="DPAD_UP",down="DPAD_DOWN",left="DPAD_LEFT",right="DPAD_RIGHT",ok="DPAD_CENTER",back="BACK",home="HOME",settings="SETTINGS",source="TV_INPUT",play="MEDIA_PLAY",pause="MEDIA_PAUSE",rewind="MEDIA_REWIND",forward="MEDIA_FAST_FORWARD",louder="VOLUME_UP",quieter="VOLUME_DOWN",mute="VOLUME_MUTE",channelup="CHANNEL_UP",channeldown="CHANNEL_DOWN",on="WAKEUP",off="SLEEP",erase="DEL")
 KEYS.update({f"hdmi{i}":f"TV_INPUT_HDMI_{i}" for i in range(1,5)})

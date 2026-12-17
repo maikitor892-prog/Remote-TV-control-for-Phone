@@ -1,7 +1,12 @@
-import hashlib,ssl,json
-from websockets.asyncio.client import connect,ClientConnection
+import hashlib
+import json
+import ssl
+
+from websockets.asyncio.client import ClientConnection, connect
 from websockets.protocol import State
-from .base import Adapter,Denied
+
+from .base import Adapter, Denied
+
 
 class Direct(connect):
     def process_redirect(self,exc):return exc

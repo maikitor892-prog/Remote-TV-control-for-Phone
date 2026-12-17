@@ -1,6 +1,8 @@
 import pytest
-from adapters.roku import Roku
+
 from adapters.base import Denied
+from adapters.roku import Roku
+
 
 @pytest.mark.asyncio
 async def test_roku(monkeypatch):

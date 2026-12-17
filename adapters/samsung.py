@@ -1,7 +1,9 @@
-import asyncio,base64
+import asyncio
+import base64
 from urllib.parse import urlencode
-from .socket import SocketAdapter
+
 from .base import Denied
+from .socket import SocketAdapter
 
 KEYS=dict(up="UP",down="DOWN",left="LEFT",right="RIGHT",ok="ENTER",back="RETURN",home="HOME",settings="MENU",info="INFO",source="SOURCE",play="PLAY",pause="PAUSE",rewind="REWIND",forward="FF",louder="VOLUP",quieter="VOLDOWN",mute="MUTE",channelup="CHUP",channeldown="CHDOWN",power="POWER")
 

@@ -1,9 +1,10 @@
 """One-shot multicast discovery. Never follow URLs supplied by responders."""
-import asyncio,socket
-from ipaddress import IPv4Address
+import asyncio
+import socket
+
 from fastapi import HTTPException
 from zeroconf import IPVersion, ServiceStateChange
-from zeroconf.asyncio import AsyncServiceBrowser,AsyncServiceInfo,AsyncZeroconf
+from zeroconf.asyncio import AsyncServiceBrowser, AsyncServiceInfo, AsyncZeroconf
 
 SERVICES={"_androidtvremote2._tcp.local.":"android","_googlecast._tcp.local.":"","_roku-ecp._tcp.local.":"roku"}
 HINTS={"roku":"roku","samsung":"samsung","webos":"webos","lge":"webos","bravia":"sony","philips":"philips"}

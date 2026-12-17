@@ -66,12 +66,12 @@ function App(){
  <button onClick={()=>run(()=>api('logout',{}))}><LogOut/>Cerrar sesión</button></div><h2 className="mt-6">Instalación</h2><p>{isSecureContext?'Usa «Instalar» o «Añadir a pantalla de inicio» en tu navegador.':'Configura HTTPS para instalar la PWA y usar el micrófono.'}</p><p>Teclado físico · flechas, Intro, Esc, Inicio, +, −, M, espacio y números cuando el foco está fuera de los controles.</p></section>}
  {tv&&apps&&<>
  {current==='Mando'&&<div className="desk"><Remote key={tv.id} tv={tv} send={send}/><div className="stack">
- <section><div className="item"><h2>{tv.name}</h2><button aria-label="TV favorita" aria-pressed={s.profile.favorites.includes(tv.id)} onClick={()=>toggle(tv.id)}><Star/></button></div><p>{tv.online?'En línea':'Sin conexión'} · {tv.maker} {tv.model} {tv.state}</p>{tv.error&&<p className="error">{tv.error}</p>}
+ <section><div className="item"><h2>{tv.name}</h2><button aria-label="TV favorita" aria-pressed={s.profile.favorites.includes(tv.id)} onClick={()=>toggle(tv.id)}><Star/></button></div><p>{tv.online?'En línea':'Sin conexión'} · {tv.maker} {tv.model} {tv.state}</p>{tv.error&&<p className="error">{tv.error}</p>}</section>
  {Object.keys(s.profile.shortcuts).length>0&&<section><h2>Mis atajos</h2><div className="actions">{Object.entries(s.profile.shortcuts).map(([name,a])=><button key={name} onClick={()=>send(a.key,a.value,a.device)}><Zap/>{name}</button>)}</div></section>}
  <Apps {...apps} compact/><button className="red" disabled={!s.devices.some(d=>d.keys.includes('off'))} onClick={all}><Power/>Apagar todas</button></div></div>}
  {current==='Apps'&&<Apps {...apps}/>}
  {current==='Rutinas'&&<Routines state={s} tv={tv} run={run} profile={profile}/>}
- {current==='Asistente'&&<Assistant state={s} tv={tv} run={run}/>}
+ {current==='Asistente'&&<Assistant key={tv.id} state={s} tv={tv} run={run}/>}
  </>}
  </>}</main></div>
 }

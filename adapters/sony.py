@@ -1,5 +1,7 @@
-import json,re
-from .base import HTTP,Denied,Unsupported
+import json
+import re
+
+from .base import HTTP, Denied, Unsupported
 
 NAMES=dict(up="Up",down="Down",left="Left",right="Right",ok="Confirm",back="Return",home="Home",info="Display",play="Play",pause="Pause",rewind="Rewind",forward="Forward",louder="VolumeUp",quieter="VolumeDown",mute="Mute",channelup="ChannelUp",channeldown="ChannelDown",settings="Options",source="Input")
 
