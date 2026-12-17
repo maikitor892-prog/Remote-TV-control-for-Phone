@@ -44,3 +44,7 @@ Se consultaron metadatos de PyPI y documentación o código de las bibliotecas p
 requirements.in enumera dependencias directas y requirements.txt fija también las transitivas del entorno Python. El frontend usa package-lock.json y npm ci. Los artefactos de distribución web incluyen avisos en /licenses.txt. FastAPI e ifaddr usan MIT. Uvicorn, httpx, websockets, python-dotenv y qrcode usan BSD-3-Clause. defusedxml declara PSFL, cryptography Apache-2.0 o BSD-3-Clause y zeroconf LGPL-2.1-or-later como biblioteca separada. React, Vite y Tailwind usan MIT. Lucide React declara ISC y contiene también avisos de Feather. TypeScript y Playwright usan Apache-2.0.
 
 Para actualizar revisa las notas de versión, especialmente los cambios de protocolo y las API internas de websockets y aiowebostv. Regenera los archivos de bloqueo en un entorno limpio de Python 3.12, ejecuta los análisis y repite la prueba doméstica. No se han auditado manualmente todas las dependencias transitivas ni los modelos opcionales.
+
+## Extensión iPhone
+
+Diez pruebas adicionales en tests/test_iphone.py verifican el cliente directo y su cuaderno con un simulador basado en los mensajes protobuf de androidtvremote2, incluidos TLS con certificado de cliente, vinculación, ping, botones, apertura por paquete, reconexión, código incorrecto, cambio de huella y rechazo de destinos no locales. Se probó además la interfaz con Chromium y Jupyter clásico en Linux. No se ha usado hardware iOS ni TCL real. Las dependencias ipywidgets y nbformat solo se añaden al entorno de pruebas de desarrollo.

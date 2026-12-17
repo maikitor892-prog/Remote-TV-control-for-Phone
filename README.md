@@ -1,5 +1,9 @@
 # Universal Smart Remote
 
+**iPhone + TCL con Google TV o Android TV.** Puedes probar el [mando directo sin ordenador](docs/iphone.md) con la aplicación gratuita Carnets. Requiere la IP de la TV y el código que aparece en pantalla. El modo directo es experimental y se ha probado con una TV simulada.
+
+## Versión web para varias marcas
+
 Mando local para el móvil, la tablet y el ordenador. Mantén un ordenador encendido en casa, conecta la TV a la misma red y escanea el QR que aparece al arrancar. La interfaz y las automatizaciones se sirven desde ese ordenador. La aplicación no necesita dominio, nube, cuenta externa ni suscripción. Los servicios de contenido pueden requerir su propia cuenta e Internet.
 
 **Estado experimental.** La ruta de Roku ECP se ha probado desde Chromium hasta un servidor HTTP simulado. No se ha probado ningún televisor físico. La marca por sí sola no garantiza compatibilidad. Consulta la [matriz y las instrucciones por fabricante](docs/compatibilidad.md) antes de instalar.

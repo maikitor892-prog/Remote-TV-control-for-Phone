@@ -6,7 +6,8 @@ import ssl
 from contextlib import asynccontextmanager
 
 import pytest
-from androidtvremote2 import polo_pb2 as polo, remotemessage_pb2 as remote
+from androidtvremote2 import polo_pb2 as polo
+from androidtvremote2 import remotemessage_pb2 as remote
 from androidtvremote2.certificate_generator import generate_selfsigned_cert
 from androidtvremote2.pairing import _get_modulus_and_exponent, _int_to_bytes
 from cryptography import x509
@@ -214,3 +215,48 @@ def test_phone_keymap():
         assert code == remote.RemoteKeyCode.Value("KEYCODE_" + name)
     with pytest.raises(ValueError):
         v2.fields(b"\x0a\x7f")
+
+
+@pytest.mark.asyncio
+async def test_carnets_file_buttons(tmp_path, monkeypatch):
+    import json
+    from pathlib import Path
+
+    import nbformat
+
+    from mobile.build_notebook import OUT, build
+
+    data = json.loads(OUT.read_text())
+    assert data == build()
+    nbformat.validate(data)
+    assert not data["cells"][1]["outputs"]
+    src = "".join(data["cells"][1]["source"])
+    monkeypatch.setattr(Path, "home", lambda: tmp_path)
+    ns = {}
+    exec(compile(src, "Mando-TCL.ipynb", "exec"), ns)
+    panel = ns["_smart_remote"]
+    async with tv_server(tmp_path, monkeypatch) as (tv, creds):
+        ns["local_address"] = lambda ip: "127.0.0.1"
+        panel.creds = panel.remote.credentials = creds
+        panel.address_file = creds.folder / "address"
+        panel.ip.value = "TV"
+        panel.pair_button.click()
+        await panel.task
+        assert panel.remote.pending
+        panel.code.value = tv.code
+        panel.confirm_button.click()
+        await panel.task
+        assert panel.remote.ready and not panel.code.value, panel.info.value
+        assert panel.remote_view.layout.display != "none"
+        panel.buttons["home"].click()
+        await panel.task
+        assert (
+            await tv.commands.get()
+        ).remote_key_inject.key_code == remote.KEYCODE_HOME
+        panel.done.click()
+        await panel.task
+        panel.erase_confirm.value = True
+        panel.erase.click()
+        await panel.task
+        assert not creds.pin.exists() and not creds.key.exists()
+        panel.close()

@@ -10,7 +10,6 @@ import ssl
 import tempfile
 from datetime import datetime, timedelta, timezone
 from ipaddress import IPv4Address, IPv4Network
-from pathlib import Path
 
 from cryptography import x509
 from cryptography.hazmat.backends import default_backend
