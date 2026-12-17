@@ -8,6 +8,21 @@ export default defineConfig({
     {
       name: "offline",
       closeBundle() {
+        const notices = [
+          "react",
+          "react-dom",
+          "scheduler",
+          "lucide-react",
+          "tailwindcss",
+        ]
+          .map(
+            (pkg) =>
+              pkg +
+              "\n" +
+              readFileSync("node_modules/" + pkg + "/LICENSE", "utf8"),
+          )
+          .join("\n\n");
+        writeFileSync("dist/licenses.txt", notices);
         const paths = [
           "/",
           "/manifest.webmanifest",
