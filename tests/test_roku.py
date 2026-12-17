@@ -5,7 +5,7 @@ from adapters.base import Denied
 @pytest.mark.asyncio
 async def test_roku(monkeypatch):
     calls=[]
-    tv=Roku({"ip":"127.0.0.1"})
+    tv=Roku({"protocol":"roku","ip":"127.0.0.1"})
     serial="A"
     async def reply(path,method="GET"):
         if path=="/query/device-info":return f"<device-info><is-tv>true</is-tv><serial-number>{serial}</serial-number></device-info>"

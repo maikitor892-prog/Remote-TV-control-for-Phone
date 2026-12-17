@@ -11,7 +11,7 @@ class Adapter:
         self.secret=d.setdefault("private",{})
     async def close(self):pass
     def describe(self,model,keys,apps=None,state="",maker=""):
-        self.d.update(model=str(model or self.d["protocol"])[:96],maker=maker,state=str(state)[:80],keys=sorted(set(keys)),apps=apps or {})
+        self.d.update(model=str(model or self.d["protocol"])[:96],maker=maker,state=str(state or "")[:80],keys=sorted(set(keys)),apps=apps or {})
         if apps:self.d["keys"].append("app")
 
 class HTTP(Adapter):
